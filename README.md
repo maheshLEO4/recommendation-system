@@ -22,7 +22,9 @@
 
 ## 📌 About the Project
 
-A machine learning recommendation system built with Python and Flask using an Amazon India product dataset. It combines content-based filtering, collaborative filtering, popularity ranking, and personalized search, supported by offline evaluation and MLOps monitoring.
+An end-to-end machine learning recommendation system built with Python and a public Amazon India product dataset. It combines content-based filtering, reviewer-based collaborative filtering, personalized search, and popularity ranking to recommend relevant products.
+
+The project also includes a Flask web app, offline ranking evaluation, cold-start handling, and an MLOps workflow for model versioning, validation, monitoring, and rollback. Reviewer activity is treated as binary implicit feedback because the dataset does not contain individual user ratings or purchase events.
 
 ---
 
