@@ -2,7 +2,7 @@
 
 # 🛍️ Amazon Hybrid Product Recommendation System
 
-### An end-to-end machine learning recommendation system that integrates content-based filtering, collaborative filtering, personalized search, and popularity-based ranking to deliver relevant product recommendations, with offline evaluation and MLOps monitoring.
+### An end-to-end machine learning recommendation system that integrates content-based filtering, collaborative filtering, personalized search, and popularity-based ranking to deliver relevant product recommendations, with offline evaluation and MLOps monitoring
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" />
@@ -22,22 +22,7 @@
 
 ## 📌 About the Project
 
-The **Amazon Hybrid Product Recommendation System** is an end-to-end machine learning project that explores how online product catalogs can be transformed into personalized discovery experiences. Built with Python and a public Amazon India product-listing dataset, it recommends products by combining **content-based filtering**—which identifies products with similar names, categories, and descriptions—with **item-item collaborative filtering**, which looks for products reviewed by overlapping groups of reviewers.
-
-The system goes beyond generating a ranked list. It includes product-family preprocessing to reduce duplicate-variant leakage, personalized search, recommendations for new users and new products, short recommendation explanations, a Flask web interface, offline ranking evaluation, and an MLOps workflow for model versioning, candidate validation, canary rollout, rollback, and monitoring.
-
-Because the dataset contains reviewer IDs associated with products rather than individual user ratings or purchase events, reviewer activity is treated as **binary implicit feedback**. The project is therefore a practical learning and experimentation platform—not a claim of production-grade Amazon personalization or real purchase prediction.
-
-### ✨ What it demonstrates
-
-- Combining multiple recommendation signals in a hybrid ranking approach
-- Building product similarity from text with TF-IDF and cosine similarity
-- Modeling reviewer-item activity as a sparse binary matrix
-- Handling new-user and new-product recommendation scenarios
-- Evaluating ranked recommendations with a leave-one-out protocol
-- Serving recommendations and search through Flask
-- Tracking model versions, drift, and recommendation quality
-- Designing monitoring and deployment workflows around an ML application
+A machine learning recommendation system built with Python and Flask using an Amazon India product dataset. It combines content-based filtering, collaborative filtering, popularity ranking, and personalized search, supported by offline evaluation and MLOps monitoring.
 
 ---
 
@@ -45,33 +30,24 @@ Because the dataset contains reviewer IDs associated with products rather than i
 
 ```mermaid
 flowchart TD
-    A[(amazon.csv)] --> B[Clean listing data]
-    B --> C[Merge duplicate product IDs]
-    C --> D[Build product text]
-    D --> E[Merge review-sharing variants into product families]
+    A[(Amazon Dataset)] --> B[Data Preprocessing]
+    B --> C[Feature Engineering]
 
-    E --> F[TF-IDF content vectors]
-    E --> G[Binary reviewer-item matrix]
-    E --> H[Bayesian weighted popularity]
+    C --> D[Content-Based Filtering]
+    C --> E[Collaborative Filtering]
+    C --> F[Popularity-Based Ranking]
 
-    F --> I[Content similarity]
-    G --> J[Item-item collaborative similarity]
-    I --> K[Hybrid ranking]
-    J --> K
-    H --> L[Cold-start / popularity fallback]
-    K --> M[Recommendations and similar products]
-    L --> M
+    D --> G[Hybrid Recommendation Engine]
+    E --> G
+    F --> G
 
-    E --> N[Personalized search]
-    M --> O[Flask web application]
-    N --> O
+    C --> H[Personalized Search]
 
-    O --> P[Interaction event logs]
-    P --> Q[Quality and interest monitoring]
-    E --> R[Data drift checks]
-    Q --> S[MLflow / model lifecycle]
-    R --> S
-    S --> T[Candidate retraining / promotion / rollback]
+    G --> I[Flask Web Application]
+    H --> I
+
+    I --> J[User Interaction Monitoring]
+    J --> K[Model Evaluation and Retraining]
 ```
 
 ---
@@ -554,9 +530,6 @@ rec.recommend_for_text("wireless keyboard and mouse combo", k=10)
 
 ---
 
-## 📄 Project Disclaimer
-
-This project is an educational and engineering demonstration built on a public, limited Amazon India listing dataset. It does not represent Amazon's internal recommendation algorithms, use Amazon purchase histories, or claim production-level recommendation quality. Evaluation results apply only to the dataset and protocol described here.
 
 ---
 
