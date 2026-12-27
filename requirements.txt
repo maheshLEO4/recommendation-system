@@ -1,0 +1,13 @@
+numpy
+pandas==2.2.3
+scipy
+scikit-learn
+matplotlib
+seaborn
+textblob
+notebook
+flask
+mlflow
+evidently
+river
+prometheus_client
